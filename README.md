@@ -2,6 +2,11 @@
 
 Predicts whether a patient has diabetes from 8 health measurements, using Python and scikit-learn. The focus is on catching diabetic patients (recall), not just overall accuracy.
 
+## Live Demo
+Try the app: https://diabetes-risk-prediction-0.streamlit.app
+
+Enter 8 patient measurements and get a risk prediction with a probability. Learning project only, not medical advice. If the app is asleep, click the button to wake it up and wait a minute.
+
 ## Dataset
 Pima Indians Diabetes Dataset: 768 patients, 8 features (Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age) and a binary Outcome. About 35% of patients have diabetes.
 
@@ -12,6 +17,7 @@ Pima Indians Diabetes Dataset: 768 patients, 8 features (Pregnancies, Glucose, B
 4. Trained a baseline Logistic Regression model
 5. Evaluated with a confusion matrix, precision, recall and F1
 6. Improved the model with class weighting and a lower decision threshold, compared with Random Forest, and confirmed with 5-fold cross-validation
+7. Saved the best model and scaler with joblib and deployed them as a Streamlit web app
 
 ## Results (154 test patients)
 
@@ -30,14 +36,25 @@ Pima Indians Diabetes Dataset: 768 patients, 8 features (Pregnancies, Glucose, B
 - Class weighting raised recall from 0.50 to 0.70 with accuracy also improving to 0.73.
 - Logistic Regression (balanced) was chosen as the best model: it catches the most diabetic patients and is easy to explain.
 
+## Web App
+The best model (balanced Logistic Regression) and its scaler are loaded by a Streamlit app (app.py). Inputs have realistic limits, so impossible values such as a BMI of 0 are blocked. The app shows the prediction and the estimated probability.
+
+Run locally (Python 3.12 recommended):
+
+pip install -r requirements.txt
+streamlit run app.py
+
 ## Limitations
-Small dataset (768 patients), and the model is for learning purposes only. It is not a medical tool.
+Small dataset (768 patients), and the model is for learning purposes only. It is not a medical tool. The 0.4 threshold was tried on the test set, so a proper next step is to choose it with cross-validation.
 
 ## Tools
-Python, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Google Colab
+Python, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Streamlit, joblib, Google Colab
 
 ## Files
-diabetes_prediction.ipynb: full notebook with code and outputs
+- diabetes_prediction.ipynb: full notebook with code and outputs
+- app.py: Streamlit web app
+- diabetes_model.joblib, scaler.joblib, feature_names.joblib: saved model files
+- requirements.txt: dependencies
 
 ## Author
 Nishanth Sivaraman, B.Tech AIML
